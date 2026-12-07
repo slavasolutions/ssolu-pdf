@@ -148,7 +148,7 @@ impl PdfCraftApp {
         let mark = if dirty { " •" } else { "" };
         let titled = |name: Option<String>| {
             name.or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
-                .map_or_else(|| "PdfCraft".to_owned(), |name| format!("{name}{mark} — PdfCraft"))
+                .map_or_else(|| "SSOLU PDF".to_owned(), |name| format!("{name}{mark} — SSOLU PDF"))
         };
         let title = titled(front.and_then(|i| crate::canvas::tab_label(self, i)));
         // The web page's title is what an embedding host reads to tell which file opened, so it
@@ -383,7 +383,7 @@ impl PdfCraftApp {
             last_session: Default::default(),
             session_keeper: Default::default(),
             reload_changed_files: true,
-            update_check_at_start: true,
+            update_check_at_start: false,
             at_exit: None,
             #[cfg(target_os = "windows")]
             save_window_placement: None,

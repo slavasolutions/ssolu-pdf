@@ -86,7 +86,7 @@ fn app_id() -> &'static str {
 }
 
 fn app_title() -> &'static str {
-    if is_nightly() { "PdfCraft Nightly" } else { "PdfCraft" }
+    if is_nightly() { "SSOLU PDF Nightly" } else { "SSOLU PDF" }
 }
 
 fn app_icon_png() -> &'static [u8] {
@@ -741,7 +741,7 @@ fn app_creator<'a>(
             }
             set_taskbar_icon(window);
         }
-        app.set_startup_update_check(!is_nightly());
+        app.set_startup_update_check(false); // SSOLU PDF: updates are pushed by us after we have checked them
         app.printer_source = Some(pdfcraft_ui_egui::system_printers());
         app.two_sided_source = Some(pdfcraft_ui_egui::system_two_sided());
         app.os_key_store_ids = cfg!(any(target_os = "macos", target_os = "windows"));

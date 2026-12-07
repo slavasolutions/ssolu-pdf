@@ -1,0 +1,26 @@
+# SSOLU PDF: one Windows build, kept as a download on the run. Unsigned until we have a certificate.
+# ponytail: plain exe in a zip, no installer; add the MSI (packaging/windows) when it goes past test PCs.
+name: SSOLU PDF Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [ssolu]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked -p pdfcraft
+      - run: Copy-Item target/release/pdfcraft.exe "SSOLU PDF.exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ssolu-pdf-windows
+          path: |
+            SSOLU PDF.exe
+            LICENSE-MIT
+            LICENSE-APACHE
+            NOTICE
