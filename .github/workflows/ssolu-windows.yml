@@ -24,3 +24,15 @@ jobs:
             LICENSE-MIT
             LICENSE-APACHE
             NOTICE
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libxkbcommon-dev libwayland-dev libssl-dev libcups2-dev libudev-dev libfontconfig1-dev
+      - run: cargo build --release --locked -p pdfcraft
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ssolu-pdf-linux
+          path: target/release/pdfcraft
